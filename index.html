@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Me Like You Do - Ultimate Fixed Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,400;1,700&family=Montserrat:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #02050d 0%, #070c1e 50%, #121829 100%); 
+            color: #f4f1de; 
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 90vh;
+            background: #070c1e; 
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(18, 24, 41, 0.4); 
+            border: 2px solid rgba(244, 241, 222, 0.65); 
+        }
+
+        /* ================= HALAMAN 1: LAYAR AWAL ================= */
+        .page-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #030712;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 40px;
+            text-align: center;
+            overflow: hidden;
+            transition: all 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .aura-1, .aura-2 {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            filter: blur(60px);
+        }
+        .aura-1 {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(174, 216, 242, 0.2) 0%, transparent 70%);
+            top: 15%;
+            left: -10%;
+            animation: rotateAura 12s linear infinite;
+        }
+        .aura-2 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(244, 241, 222, 0.08) 0%, transparent 70%);
+            bottom: 10%;
+            right: -20%;
+            animation: rotateAuraRev 16s linear infinite;
+        }
+
+        @keyframes rotateAura {
+            0% { transform: rotate(0deg) translate(0, 0) scale(1); }
+            50% { transform: rotate(180deg) translate(20px, -20px) scale(1.1); }
+            100% { transform: rotate(360deg) translate(0, 0) scale(1); }
+        }
+        @keyframes rotateAuraRev {
+            0% { transform: rotate(360deg) translate(0, 0) scale(1.1); }
+            50% { transform: rotate(180deg) translate(-15px, 25px) scale(0.9); }
+            100% { transform: rotate(0deg) translate(0, 0) scale(1.1); }
+        }
+
+        .title-frame {
+            border: 1px solid rgba(244, 241, 222, 0.15);
+            padding: 35px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            box-shadow: inset 0 0 20px rgba(244, 241, 222, 0.03);
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .title-frame::before, .title-frame::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: rgba(244, 241, 222, 0.5);
+            border-style: solid;
+        }
+        .title-frame::before { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+        .title-frame::after { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+        .page-cover h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.2rem; 
+            font-weight: 400;
+            letter-spacing: 1px; 
+            background: linear-gradient(135deg, #ffffff 0%, #fffdf0 40%, #f4f1de 70%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 5s linear infinite;
+            line-height: 1.1;
+            padding-bottom: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .title-sparkle {
+            font-size: 1.8rem; 
+            -webkit-text-fill-color: initial; 
+            background: none;
+            display: inline-block;
+            animation: pulseSparkle 2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 12px rgba(244, 241, 222, 0.6));
+        }
+
+        @keyframes pulseSparkle {
+            0% { transform: scale(0.9) rotate(-5deg); opacity: 0.8; }
+            100% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        .page-cover p {
+            font-family: 'Playfair Display', serif; 
+            font-style: italic;
+            font-size: 1rem; 
+            color: rgba(244, 241, 222, 0.7); 
+            margin-top: 15px;
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, rgba(244, 241, 222, 0.1) 0%, rgba(244, 241, 222, 0.03) 100%);
+            color: #f4f1de; 
+            border: 1px solid rgba(244, 241, 222, 0.35);
+            padding: 18px 50px; 
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem; 
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            user-select: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .next-btn:hover:not(:disabled) {
+            background: #f4f1de;
+            color: #070c1e;
+            border-color: #f4f1de;
+            box-shadow: 0 0 30px rgba(244, 241, 222, 0.5);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .next-btn:disabled {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(244, 241, 222, 0.3); 
+            border-color: rgba(244, 241, 222, 0.15);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .page-cover.curtain-away {
+            transform: scale(1.1);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ================= HALAMAN 2: UTAMA ================= */
+        .page-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease-in-out; 
+        }
+
+        .slide-wrapper {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            background: #02050d; 
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            z-index: 1;
+            transform: scale(1); 
+            filter: brightness(0.3);
+            transition: opacity 0.8s ease-in-out, filter 0.8s ease-in-out;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%; 
+        }
+
+        .slide.active {
+            opacity: 1;
+            filter: brightness(1);
+            z-index: 2;
+        }
+
+        /* ================= CONTAINER UTAMA LIRIK ================= */
+        .lyrics-box {
+            position: relative;
+            width: 100%;
+            background: url('Star.gif') repeat center center; 
+            background-size: cover;
+            padding: 30px 25px 40px 25px; 
+            text-align: center;
+            z-index: 5;
+            border-top: 2px solid rgba(244, 241, 222, 0.1); 
+        }
+
+        .lyrics-container {
+            min-height: 85px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px; 
+            overflow: hidden;
+            background: rgba(7, 12, 30, 0.6); /* Overlay agar lirik kontras di atas gif */
+            border-radius: 15px;
+            padding: 10px;
+        }
+
+        .lyrics-en {
+            font-family: 'Playfair Display', serif; 
+            font-style: italic;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 40%, #aed8f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(135, 206, 250, 0.4));
+        }
+
+        .lyrics-id {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem; 
+            font-weight: 300;
+            color: #d8d4bc; 
+            font-style: italic;
+            opacity: 0.75;
+        }
+
+        .lyrics-container.pulse .lyrics-en {
+            animation: slideUpBlurEn 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .lyrics-container.pulse .lyrics-id {
+            animation: slideUpBlurId 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes slideUpBlurEn {
+            0% { opacity: 0; filter: blur(6px); transform: translateY(14px); }
+            100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+
+        @keyframes slideUpBlurId {
+            0% { opacity: 0; filter: blur(4px); transform: translateY(9px); }
+            100% { opacity: 0.75; filter: blur(0); transform: translateY(0); }
+        }
+
+        /* ================= ENGINE PARTIKEL AIR & KUPU-KUPU MAGIS ================= */
+        .water-effect-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .water-ripple {
+            position: absolute;
+            border: 2px solid rgba(0, 191, 255, 0.6);
+            background: radial-gradient(circle, rgba(0, 191, 255, 0.15) 0%, transparent 80%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleAnim 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes rippleAnim {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 500px; height: 500px; opacity: 0; border-width: 0.5px; }
+        }
+
+        .water-drop {
+            position: absolute;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.8), rgba(0, 191, 255, 0.4));
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            pointer-events: none;
+            animation: splashAnim 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes splashAnim {
+            0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.3); opacity: 1; }
+            50% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.2); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) translate(var(--dx), calc(var(--dy) + 80px)) scale(0.5); opacity: 0; }
+        }
+
+        .magic-butterfly {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            animation: flyPath 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Menggunakan gambar png kupu-kupu */
+        .magic-butterfly::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('kupu.png') no-repeat center center;
+            background-size: contain;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 1)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+            animation: flapLeft 0.15s ease-in-out infinite alternate;
+            transform-origin: center center;
+        }
+
+        @keyframes flapLeft {
+            0% { transform: scaleX(1) rotateY(0deg); }
+            100% { transform: scaleX(0.2) rotateY(65deg); }
+        }
+
+        @keyframes flyPath {
+            0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translate(-50%, -50%) translate(var(--bx), var(--by)) scale(1.3) rotate(var(--br)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="water-effect-container" id="waterEffectBox"></div>
+
+    <div class="main-container">
+
+        <div class="page-cover" id="coverPage">
+            <div class="aura-1"></div>
+            <div class="aura-2"></div>
+            
+            <div class="title-frame">
+                <h1>Perfect <span class="title-sparkle">✨</span></h1>
+                <p id="loadingStatus">Membuat semesta kita...</p>
+            </div>
+
+            <button class="next-btn" id="startBtn" onclick="bukaHalamanUtama(event)" disabled>
+                Menyelaraskan... ⏳
+            </button>
+        </div>
+
+        <div class="page-main" id="mainPage">
+            
+            <audio id="bgMusic" preload="auto" loop>
+                <source src="mp3.mp3" type="audio/mpeg">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+
+            <div class="slide-wrapper">
+                <div class="slide active"><img src="foto1.jpg" onerror="this.src='https://picsum.photos/400/600?random=1'" alt="Foto 1"></div>
+                <div class="slide"><img src="foto2.jpg" onerror="this.src='https://picsum.photos/400/600?random=2'" alt="Foto 2"></div>
+                <div class="slide"><img src="foto3.jpg" onerror="this.src='https://picsum.photos/400/600?random=3'" alt="Foto 3"></div>
+                <div class="slide"><img src="foto4.jpg" onerror="this.src='https://picsum.photos/400/600?random=4'" alt="Foto 4"></div>
+                <div class="slide"><img src="foto5.jpg" onerror="this.src='https://picsum.photos/400/600?random=5'" alt="Foto 5"></div>
+                <div class="slide"><img src="foto6.jpg" onerror="this.src='https://picsum.photos/400/600?random=6'" alt="Foto 6"></div>
+                <div class="slide"><img src="foto7.jpg" onerror="this.src='https://picsum.photos/400/600?random=7'" alt="Foto 7"></div>
+                <div class="slide"><img src="foto8.jpg" onerror="this.src='https://picsum.photos/400/600?random=8'" alt="Foto 8"></div>
+                <div class="slide"><img src="foto9.jpg" onerror="this.src='https://picsum.photos/400/600?random=9'" alt="Foto 9"></div>
+                <div class="slide"><img src="foto10.jpg" onerror="this.src='https://picsum.photos/400/600?random=10'" alt="Foto 10"></div>
+            </div>
+
+            <div class="lyrics-box">
+                <div class="lyrics-container" id="lyricsContainer">
+                    <div class="lyrics-en" id="lyricsEn">Loading track...</div>
+                    <div class="lyrics-id" id="lyricsId">Memuat lagu...</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Lirik telah disinkronisasikan penuh berdasarkan timeline video Anda
+        const daftarTimeline = [
+            { waktu: 0.0, en: "What are you waiting for?", id: "Apa lagi yang kamu tunggu?" },
+            { waktu: 3.0, en: "I'll let you set the pace", id: "Aku kan membiarkanmu mengatur temponya" },
+            { waktu: 8.0, en: "'Cause I'm not thinkin' straight", id: "Karena aku tidak bisa berpikir jernih" },
+            { waktu: 13.0, en: "My head spinin' around", id: "Kepalaku berputar-putar" },
+            { waktu: 16.0, en: "I can't see clear no more", id: "Aku tidak bisa melihat dengan jelas lagi" },
+            { waktu: 21.0, en: "What are you waiting for?", id: "Apa lagi yang kamu tunggu?" },
+            { waktu: 24.0, en: "Love me like you do", id: "Cintai aku seperti caramu mencintaiku" }
+        ];
+
+        const durasiMaksimalLagu = 28.0; 
+
+        const coverPage = document.getElementById('coverPage');
+        const mainPage = document.getElementById('mainPage');
+        const bgMusic = document.getElementById('bgMusic');
+        const startBtn = document.getElementById('startBtn');
+        const loadingStatus = document.getElementById('loadingStatus');
+        const slides = document.querySelectorAll('.slide');
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const lyricsEn = document.getElementById('lyricsEn');
+        const lyricsId = document.getElementById('lyricsId');
+        const waterEffectBox = document.getElementById('waterEffectBox');
+
+        let indeksSekarang = -1;
+
+        bgMusic.addEventListener('canplaythrough', siapkanHalaman);
+        
+        setTimeout(() => {
+            if(startBtn.disabled) {
+                console.log("Bypass pemuatan aktif.");
+                siapkanHalaman();
+            }
+        }, 1000);
+
+        function siapkanHalaman() {
+            startBtn.disabled = false;
+            startBtn.innerHTML = "Mulai Cerita 🌌";
+            loadingStatus.innerHTML = "Setiap ketukan membawa cerita...";
+        }
+
+        function bukaHalamanUtama(event) {
+            pemicuEfekAirDanKupuKupu(event.clientX, event.clientY);
+            
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Audio dimainkan manual melalui interaksi pengguna.");
+                });
+            }
+
+            coverPage.classList.add('curtain-away');
+            
+            setTimeout(() => {
+                coverPage.style.display = 'none';
+                mainPage.style.opacity = '1';
+                mainPage.style.pointerEvents = 'auto';
+                
+                bgMusic.addEventListener('timeupdate', () => {
+                    let waktuSekarang = bgMusic.currentTime;
+
+                    if (waktuSekarang >= durasiMaksimalLagu) {
+                        bgMusic.currentTime = 0;
+                        waktuSekarang = 0;
+                        indeksSekarang = -1;
+                    }
+
+                    let indeksCocok = 0;
+                    for (let i = 0; i < daftarTimeline.length; i++) {
+                        if (waktuSekarang >= daftarTimeline[i].waktu) {
+                            indeksCocok = i;
+                        }
+                    }
+
+                    if (indeksCocok !== indeksSekarang) {
+                        indeksSekarang = indeksCocok;
+                        gantiFotoDanLirik(indeksSekarang);
+                    }
+                });
+            }, 1100); 
+        }
+
+        function pemicuEfekAirDanKupuKupu(x, y) {
+            const ripple = document.createElement('div');
+            ripple.classList.add('water-ripple');
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            waterEffectBox.appendChild(ripple);
+            setTimeout(() => { ripple.remove(); }, 1400);
+
+            const jumlahTetesan = 25;
+            for(let i = 0; i < jumlahTetesan; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('water-drop');
+                drop.style.left = x + 'px';
+                drop.style.top = y + 'px';
+
+                const size = Math.random() * 6 + 4;
+                drop.style.width = size + 'px';
+                drop.style.height = size * 1.5 + 'px';
+
+                const angle = Math.PI + (Math.random() * Math.PI); 
+                const speed = 40 + Math.random() * 120;
+                const dx = Math.cos(angle) * speed;
+                const dy = Math.sin(angle) * speed - 50; 
+
+                drop.style.setProperty('--dx', dx + 'px');
+                drop.style.setProperty('--dy', dy + 'px');
+
+                waterEffectBox.appendChild(drop);
+                setTimeout(() => { drop.remove(); }, 1200);
+            }
+
+            const jumlahKupuKupu = 8;
+            for(let k = 0; k < jumlahKupuKupu; k++) {
+                const butterfly = document.createElement('div');
+                butterfly.classList.add('magic-butterfly');
+                butterfly.style.left = x + 'px';
+                butterfly.style.top = y + 'px';
+
+                const bx = (Math.random() * 300) - 150; 
+                const by = -(300 + Math.random() * 400); 
+                const br = (Math.random() * 90) - 45;   
+
+                butterfly.style.setProperty('--bx', bx + 'px');
+                butterfly.style.setProperty('--by', by + 'px');
+                butterfly.style.setProperty('--br', br + 'deg');
+
+                butterfly.style.animationDelay = (Math.random() * 0.3) + 's';
+
+                waterEffectBox.appendChild(butterfly);
+                setTimeout(() => { butterfly.remove(); }, 2500);
+            }
+        }
+
+        function gantiFotoDanLirik(indeks) {
+            if (indeks < 0) return;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[indeks % slides.length].classList.add('active');
+
+            lyricsContainer.classList.remove('pulse');
+            void lyricsContainer.offsetWidth; 
+            
+            lyricsEn.innerText = daftarTimeline[indeks].en;
+            lyricsId.innerText = daftarTimeline[indeks].id;
+            
+            lyricsContainer.classList.add('pulse');
+        }
+    </script>
+</body>
+</html>
